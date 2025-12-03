@@ -1,0 +1,66 @@
+<div class="dashboard-wrapper">
+  <!-- Use shared navigation bar -->
+  <app-student-navbar></app-student-navbar>
+
+  <div class="dashboard-container">
+    
+    <!-- Simple Welcome Header -->
+    <div class="welcome-section" *ngIf="currentUser">
+      <h1>Welcome, {{ currentUser.firstName }}! 👋</h1>
+      <p>What would you like to do today?</p>
+    </div>
+
+    <!-- Simple Actions Grid -->
+    <div class="actions-grid">
+      
+      <!-- Generate Schedule Card -->
+      <div class="simple-card" (click)="navigateToGenerate()">
+        <div class="card-icon">🤖</div>
+        <h3>{{ hasSchedule ? 'Update Schedule' : 'Generate Schedule' }}</h3>
+        <p>{{ hasSchedule ? 'Create a new study schedule' : 'Create your first AI schedule' }}</p>
+      </div>
+
+      <!-- View Schedule Card -->
+      <div 
+        class="simple-card" 
+        [class.disabled]="!hasSchedule"
+        (click)="hasSchedule && navigateToView()"
+      >
+        <div class="card-icon">📅</div>
+        <h3>View Schedule</h3>
+        <p>{{ hasSchedule ? 'See your full week schedule' : 'Generate schedule first' }}</p>
+      </div>
+
+      <!-- Today's Plan Card -->
+      <div 
+        class="simple-card" 
+        [class.disabled]="!hasSchedule"
+        (click)="hasSchedule && navigateToToday()"
+      >
+        <div class="card-icon">☀️</div>
+        <h3>Today's Plan</h3>
+        <p>{{ hasSchedule ? 'Track today\'s sessions' : 'Generate schedule first' }}</p>
+        <span class="badge" *ngIf="hasSchedule && todayStats && todayStats.remaining > 0">
+          {{ todayStats.remaining }} pending
+        </span>
+      </div>
+
+      <!-- Quiz Card -->
+      <div class="simple-card" (click)="navigateToQuiz()">
+        <div class="card-icon">📝</div>
+        <h3>Take Quiz</h3>
+        <p>Test your knowledge</p>
+      </div>
+
+      <!-- Quiz History Card -->
+      <div class="simple-card" (click)="navigateToHistory()">
+        <div class="card-icon">📊</div>
+        <h3>Quiz History</h3>
+        <p>Review past quizzes</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

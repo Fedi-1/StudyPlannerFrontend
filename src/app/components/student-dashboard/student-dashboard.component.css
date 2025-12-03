@@ -1,0 +1,134 @@
+/* Simple Dashboard Styles */
+.dashboard-wrapper {
+  min-height: 100vh;
+  background: var(--bg-page, #F8FAFC);
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* Welcome Section */
+.welcome-section {
+  background: var(--card-bg, white);
+  padding: 32px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section h1 {
+  font-size: 28px;
+  color: var(--text-primary, #1E293B);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.welcome-section p {
+  font-size: 16px;
+  color: var(--text-secondary, #64748B);
+  margin: 0;
+}
+
+/* Actions Grid */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Simple Card */
+.simple-card {
+  background: var(--card-bg, white);
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.simple-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-blue, #2563EB);
+}
+
+.simple-card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.simple-card.disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.simple-card .card-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.simple-card h3 {
+  font-size: 20px;
+  color: var(--text-primary, #1E293B);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.simple-card p {
+  font-size: 14px;
+  color: var(--text-secondary, #64748B);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.simple-card .badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--error-red, #EF4444);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 24px 16px;
+  }
+
+  .welcome-section {
+    padding: 24px;
+  }
+
+  .welcome-section h1 {
+    font-size: 24px;
+  }
+
+  .actions-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .simple-card {
+    padding: 24px;
+  }
+
+  .simple-card .card-icon {
+    font-size: 40px;
+  }
+
+  .simple-card h3 {
+    font-size: 18px;
+  }
+}
